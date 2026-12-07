@@ -15,8 +15,10 @@
 
 | Файл | Размер | Назначение |
 |---|---|---|
-| `RG35XXH_AnberDroid_1.0_by_gtr85566.img.gz` | ~974 МБ | образ для прошивки (сжатый) |
-| `RG35XXH_AnberDroid_1.0_by_gtr85566.img.gz.sha256` | — | контрольная сумма |
+| [`RG35XXH_AnberDroid_1.0_by_gtr85566.img.gz`](../../releases/download/v1.0/RG35XXH_AnberDroid_1.0_by_gtr85566.img.gz) | ~974 МБ | образ для прошивки (сжатый) |
+| [`RG35XXH_AnberDroid_1.0_by_gtr85566.img.gz.sha256`](../../releases/download/v1.0/RG35XXH_AnberDroid_1.0_by_gtr85566.img.gz.sha256) | — | контрольная сумма |
+
+SHA256 образа: `b5e793487214a2821fdc02e73e7f720f44d2c43f0a66e6e31f9834995fa74c7f`
 
 Распакованный образ: **12 240 027 648 байт** (12,24 ГБ).
 
