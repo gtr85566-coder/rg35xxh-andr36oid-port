@@ -1,48 +1,48 @@
-# AnberDroid 1.0 — Android 11 для Anbernic RG35XX H (Allwinner H700)
+# AnberDroid 1.0 — Android 11 for Anbernic RG35XX H (Allwinner H700)
 
-**🇷🇺 Русский | [🇬🇧 English](README.en.md)**
+**🇬🇧 English | [🇷🇺 Русский](README.ru.md)**
 
-Порт Android 11 (LineageOS 18.1, AnberDroid 1.0) на **Anbernic RG35XX H** (Allwinner H700, `sun50iw9p1`, 640×480, 1 ГБ RAM).
+Android 11 (LineageOS 18.1, AnberDroid 1.0) port for the **Anbernic RG35XX H** (Allwinner H700, `sun50iw9p1`, 640×480, 1 GB RAM).
 
-**Автор сборки:** gtr85566
+**Build author:** gtr85566
 **Build number:** `anberdroid-1.0-rg35xxh-by-gtr85566`
 
 ---
 
-## Скачать
+## Download
 
-Возьмите файл из [Releases](../../releases):
+Get the files from [Releases](../../releases):
 
-| Файл | Размер | Назначение |
+| File | Size | Purpose |
 |---|---|---|
-| `RG35XXH_AnberDroid_1.0_by_gtr85566.img.gz` | ~974 МБ | образ для прошивки (сжатый) |
-| `RG35XXH_AnberDroid_1.0_by_gtr85566.img.gz.sha256` | — | контрольная сумма |
+| `RG35XXH_AnberDroid_1.0_by_gtr85566.img.gz` | ~974 MB | flashable image (compressed) |
+| `RG35XXH_AnberDroid_1.0_by_gtr85566.img.gz.sha256` | — | checksum |
 
-Распакованный образ: **12 240 027 648 байт** (12,24 ГБ).
+Uncompressed image size: **12,240,027,648 bytes** (12.24 GB).
 
-## Прошивка
+## Flashing
 
-1. Карта microSD **16 ГБ и больше** (Class 10 / A1+).
-2. Rufus (или balenaEtcher) → выберите `.gz` → **режим DD** → записать.
-   * Rufus сам распаковывает `.gz`, распаковывать вручную не нужно.
-   * Если Rufus спрашивает про режим — выбирайте **DD Image**, не ISO.
-3. Вставьте карту в RG35XX H, включите.
-4. **Первый запуск — 5–15 минут.** Идёт расширение раздела `userdata` на всю карту и первичная компиляция приложений. Не выключайте консоль.
+1. microSD card **16 GB or larger** (Class 10 / A1+).
+2. Rufus (or balenaEtcher) → select the `.gz` → **DD mode** → write.
+   * Rufus decompresses `.gz` by itself, no need to unpack manually.
+   * If Rufus asks about the mode, pick **DD Image**, not ISO.
+3. Insert the card into the RG35XX H and power it on.
+4. **First boot takes 5–15 minutes.** The `userdata` partition is being expanded to the full card and apps are being compiled for the first time. Do not power off the device.
 
-## Что проверено
+## What has been verified
 
-- Экран 640×480 (шим над `librg34xx_display_adapter.so`: frame 720 → 640).
-- Идентичность в build.prop разделов `rootfs` / `appfs` / `UDISK`:
-  - модель `RG35XX H`, бренд и производитель `Anbernic`;
-  - `ro.soc.model=H700`, `ro.board.platform=apollo` (не меняется — иначе ломается вендорный gralloc/EGL).
-- GPT и файловые системы (ext4 `rootfs`, `appfs`, `UDISK`, `userdata`) — `fsck` чистые, GPT без ошибок.
-- `userdata` = 8 ГиБ в образе (требование вендорного pre-boot валидатора раскладки), при первой загрузке растягивается на всю карту.
+- 640×480 display (shim over `librg34xx_display_adapter.so`: frame width 720 → 640).
+- Device identity in the build.prop of the `rootfs` / `appfs` / `UDISK` partitions:
+  - model `RG35XX H`, brand and manufacturer `Anbernic`;
+  - `ro.soc.model=H700`, `ro.board.platform=apollo` (left unchanged — changing it breaks the vendor gralloc/EGL and results in a black screen).
+- GPT and file systems (ext4 `rootfs`, `appfs`, `UDISK`, `userdata`) — `fsck` clean, GPT reports no problems.
+- `userdata` is 8 GiB in the image (required by the vendor pre-boot layout validator) and is grown to the full card on first boot.
 
-## Известные особенности
+## Known specifics
 
-- `adb` доступен только после полной загрузки Android.
-- Ёмкость батареи в интерфейсе может отображаться как 3500 мАч (реальная — 3300 мАч); правится в userspace/HAL, не в DTB загрузчика (правка DTB ломает включение).
+- `adb` becomes available only after Android has fully booted.
+- The UI may report the battery capacity as 3500 mAh (the real battery is 3300 mAh). This must be fixed in userspace/HAL, not in the bootloader DTB (modifying the DTB prevents the device from powering on).
 
-## Лицензия / дисклеймер
+## License / disclaimer
 
-Неофициальная сборка сообщества. Прошивка на свой риск. Anbernic, AnberDroid, LineageOS — товарные знаки соответствующих владельцев.
+Unofficial community build. Flash at your own risk. Anbernic, AnberDroid and LineageOS are trademarks of their respective owners.
