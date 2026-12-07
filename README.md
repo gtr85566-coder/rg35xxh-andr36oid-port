@@ -1,5 +1,7 @@
 # AnberDroid 1.0 — Android 11 для Anbernic RG35XX H (Allwinner H700)
 
+**🇷🇺 Русский | [🇬🇧 English](README.en.md)**
+
 Порт Android 11 (LineageOS 18.1, AnberDroid 1.0) на **Anbernic RG35XX H** (Allwinner H700, `sun50iw9p1`, 640×480, 1 ГБ RAM).
 
 **Автор сборки:** gtr85566
