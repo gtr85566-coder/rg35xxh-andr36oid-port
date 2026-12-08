@@ -1,11 +1,26 @@
-# AnberDroid 1.0 — Android 11 for Anbernic RG35XX H (Allwinner H700)
+# AnberDroid 1.1 — Android 11 for Anbernic RG35XX H (Allwinner H700)
 
 **🇬🇧 English | [🇷🇺 Русский](README.ru.md)**
 
-Android 11 (LineageOS 18.1, AnberDroid 1.0) port for the **Anbernic RG35XX H** (Allwinner H700, `sun50iw9p1`, 640×480, 1 GB RAM).
+Android 11 (LineageOS 18.1, AnberDroid 1.0 base) port for the **Anbernic RG35XX H** (Allwinner H700, `sun50iw9p1`, 640×480, 1 GB RAM).
 
 **Build author:** gtr85566
-**Build number:** `anberdroid-1.0-rg35xxh-by-gtr85566`
+**Build number:** `anberdroid-1.1-rg35xxh-by-gtr85566`
+
+---
+
+## What's new in 1.1
+
+This is a cleanup release: all remaining traces of the previous port source devices (**r36s**, **RG34XX SP**) have been removed from the system.
+
+- **Build identity is now fully `rg35xxh`** — `ro.build.flavor`, `ro.build.product`, `ro.lineage.device`, `ro.lineage.version`, `ro.modversion`, and `ro.product.*.device` / `ro.product.*.name` in the `system`, `system_ext` and `product` partitions. The old `lineage_r36s` strings are gone.
+- **Build metadata cleaned** — `ro.build.user`, `ro.build.host` and the build incremental no longer reference the previous port's server.
+- **Stale "GameConsole / RG34XX SP" branding removed** — product `build.prop`, key layout and key config comments, `ueventd.rc`, `init.sun50iw9p1.rc`, storage-report file names, and the retroarch/PPSSPP/gamepad/game-tips headers now say RG35XX H / H700.
+- **R36S-only files removed** — the disabled `andr36oid-dtbhint.sh` script and its rc, plus unused `fstab.rk30board`, `fstab.emmc` and `fstab.emmcsd` leftovers.
+- **Charge diagnostic** — the `rg34xx-charge-check` binary now reports "RG35XX H" and writes `RG35XXH-CHARGE-REPORT-v1.txt`.
+- **Build number:** `anberdroid-1.1-rg35xxh-by-gtr85566`.
+
+Everything else (640×480 display shim, first-boot `userdata` growth, partition layout) is unchanged from 1.0.
 
 ---
 
@@ -15,10 +30,10 @@ Get the files from [Releases](../../releases):
 
 | File | Size | Purpose |
 |---|---|---|
-| [`RG35XXH_AnberDroid_1.0_by_gtr85566.img.gz`](../../releases/download/v1.0/RG35XXH_AnberDroid_1.0_by_gtr85566.img.gz) | ~974 MB | flashable image (compressed) |
-| [`RG35XXH_AnberDroid_1.0_by_gtr85566.img.gz.sha256`](../../releases/download/v1.0/RG35XXH_AnberDroid_1.0_by_gtr85566.img.gz.sha256) | — | checksum |
+| [`RG35XXH_AnberDroid_1.1_by_gtr85566.img.gz`](../../releases/download/v1.1/RG35XXH_AnberDroid_1.1_by_gtr85566.img.gz) | ~974 MB | flashable image (compressed) |
+| [`RG35XXH_AnberDroid_1.1_by_gtr85566.img.gz.sha256`](../../releases/download/v1.1/RG35XXH_AnberDroid_1.1_by_gtr85566.img.gz.sha256) | — | checksum |
 
-SHA256 of the image: `b5e793487214a2821fdc02e73e7f720f44d2c43f0a66e6e31f9834995fa74c7f`
+SHA256 of the image: `458b079025fc8a15c9aba0d82d7a3f298a0a9a296e16894c44a67f13288d5c06`
 
 Uncompressed image size: **12,240,027,648 bytes** (12.24 GB).
 
